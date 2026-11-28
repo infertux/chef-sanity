@@ -20,6 +20,7 @@ include_recipe 'sanity::smartmontools'
 include_recipe 'sanity::sysstat'
 include_recipe 'sanity::systemd'
 
+node.default['os-hardening']['auditd']['max_log_file_action'] = 'rotate'
 node.default['os-hardening']['auditd']['space_left'] = '30%'
 node.default['os-hardening']['auditd']['space_left_action'] = 'rotate'
 include_recipe 'sanity::os_hardening' # XXX: it should be last, as per https://github.com/dev-sec/chef-os-hardening#usage
