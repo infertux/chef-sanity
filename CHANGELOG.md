@@ -1,6 +1,15 @@
-## Unreleased ([changes](https://github.com/infertux/chef-sanity/compare/4.5.0...master))
+## Unreleased ([changes](https://github.com/infertux/chef-sanity/compare/4.5.1...master))
 
   * TBD
+
+## v4.5.1, 2026-12-01 ([changes](https://github.com/infertux/chef-sanity/compare/4.5.0...4.5.1))
+
+  * 717109a - Enable log rotation for auditd
+  * fb4be11 - Make sshd listen on the public IPv4 again
+  * 0a8a42e - Create the swapfile readable by root only
+  * 4194ff4 - Keep the Telegram token and alert text out of curl's arguments
+  * c59992e - Don't monitor EFI variable stores with Monit
+  * 1ca5bb4 - Update copyright year to 2026
 
 ## v4.5.0, 2026-11-18 ([changes](https://github.com/infertux/chef-sanity/compare/4.4.0...4.5.0))
 
