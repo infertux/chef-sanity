@@ -48,6 +48,22 @@ template '/etc/nftables.conf' do
   )
 end
 
+# Debian's nftables.service flushes the whole ruleset when it stops, Docker's tables included: on Docker hosts, restart
+# Docker once nftables has started again (e.g. after systemctl restart nftables) so that it adds them back. Stopping
+# nftables alone leaves Docker running, and at boot Docker isn't running yet, so try-restart does nothing then.
+# --no-block queues the restart instead of waiting for it from within nftables' own start job, which would deadlock.
+directory '/etc/systemd/system/nftables.service.d' if node['sanity']['firewall']['docker']
+
+systemd_unit 'nftables.service.d/sanity.conf' do
+  content <<~SYSTEMD
+    [Service]
+    ExecStartPost=-/usr/bin/systemctl --no-block try-restart docker.service
+  SYSTEMD
+
+  verify false # XXX: drop-ins fail verification, like ssh.service.d/sanity.conf in sanity::ssh
+  action node['sanity']['firewall']['docker'] ? :create : :delete
+end
+
 # Reload rather than restart to apply changes: reloading applies /etc/nftables.conf in a single transaction, which
 # keeps the current rules if it fails, while restarting flushes them first and would leave no firewall at all.
 # A reload does nothing when the service isn't active, so it's started here, after the configuration is written:

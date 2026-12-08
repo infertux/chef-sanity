@@ -123,6 +123,15 @@ Removing the last `sanity_nft` empties the file.
 Reloading the firewall only replaces the `inet filter` table, so the tables of other programs such as Docker are kept.
 A file in `/etc/nftables.d` that creates its own table should start with `destroy table <family> <name>`, so that its rules aren't added again at each reload.
 
+### Docker
+
+The firewall drops forwarded traffic and the hardening turns IPv4 forwarding off, which cuts Docker's containers off.
+On a Docker host, set `node['sanity']['firewall']['docker'] = true`: IPv4 forwarding stays on, and the forward chain accepts connections to published ports, connections from containers (`docker0` and the `br-*` bridges of user-defined networks) and their replies.
+
+- Docker publishes ports before the `input` chain sees them, so they're reachable from anywhere: restrict them upstream (e.g. the hosting provider's firewall) or publish them on `127.0.0.1` only.
+- dev-sec's [linux-baseline](https://github.com/dev-sec/linux-baseline) expects IPv4 forwarding off, so its `sysctl-01` control fails on Docker hosts.
+- `systemctl restart nftables` flushes the whole ruleset (Debian's `ExecStop`), Docker's tables included, so Docker is restarted after it to add them back, with its containers. Chef only reloads nftables, which keeps them.
+
 ## Attributes
 
 All attributes live under `node['sanity']`, see [`attributes/default.rb`](https://github.com/infertux/chef-sanity/tree/master/attributes/default.rb) for their defaults.
@@ -131,6 +140,7 @@ All attributes live under `node['sanity']`, see [`attributes/default.rb`](https:
 | --- | --- | --- |
 | `automatic_reboot` | `'monthly'` | Reboot at a random time `'monthly'` or `'weekly'`; `false` to disable |
 | `email2telegram` | `{}` | Set `token` and `chat_id` to forward outgoing emails to Telegram |
+| `firewall.docker` | `false` | `true` on Docker hosts: enables IPv4 forwarding and accepts containers' traffic in the forward chain (see [Docker](#docker)) |
 | `firewall.ssh_authorized_ips_v4` | `nil` | IPv4 sources allowed to SSH; `nil` means any |
 | `firewall.ssh_authorized_ips_v6` | `nil` | IPv6 sources allowed to SSH; `nil` means none |
 | `ipv4_reachable` | auto-detected | Whether the primary IPv4 is public; if so, sshd listens on it instead of all IPv4 addresses (and still on `::` if IPv6 is enabled) |

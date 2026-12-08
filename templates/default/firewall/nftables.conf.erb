@@ -119,6 +119,14 @@ table inet filter {
     type filter hook forward priority 0
     policy drop
 
+    <% if node['sanity']['firewall']['docker'] %>
+    # Docker
+    ct state { established, related } counter accept comment "accept replies to forwarded connections"
+    ct status dnat counter accept comment "accept connections to ports published by Docker"
+    iifname "docker0" counter accept comment "accept connections from containers on the default bridge"
+    iifname "br-*" counter accept comment "accept connections from containers on user-defined networks"
+    <% end %>
+
     jump forward-custom
 
     # log any other traffic

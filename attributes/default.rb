@@ -10,6 +10,7 @@ default['sanity']['ipv6'] = true # set to false to disable IPv6 (also makes SSH 
 
 default['sanity']['email2telegram'] = {} # set token and chat_id to forward outgoing emails to Telegram
 
+default['sanity']['firewall']['docker'] = false # set to true on Docker hosts: forwards IPv4 and accepts containers' traffic in the forward chain
 default['sanity']['firewall']['ssh_authorized_ips_v4'] = nil # nil means to ANY source IP
 default['sanity']['firewall']['ssh_authorized_ips_v6'] = nil # nil means to NO IPs, i.e. DROP
 
