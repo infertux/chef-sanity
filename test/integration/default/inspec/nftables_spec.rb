@@ -25,3 +25,18 @@ control 'nftables-2' do
     its('content') { should eq '' }
   end
 end
+
+control 'nftables-3' do
+  title 'reloading the firewall keeps the tables of other programs'
+  impact 0.5
+
+  only_if('nftables is installed') do
+    command('nft').exist?
+  end
+
+  # e.g. Docker's tables, which it only creates when its daemon starts
+  describe command('nft add table ip sanity-test && systemctl reload nftables && nft list tables; nft delete table ip sanity-test') do
+    its('stdout') { should match /^table ip sanity-test$/ }
+    its('stdout') { should match /^table inet filter$/ }
+  end
+end
