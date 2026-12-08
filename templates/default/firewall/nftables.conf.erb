@@ -2,7 +2,8 @@
 
 # vim: ts=2 sw=2 et
 
-flush ruleset
+# Replace only this table, so that reloading keeps the tables of other programs such as Docker or libvirt
+destroy table inet filter
 
 table inet filter {
   set blackhole_ipv4 {

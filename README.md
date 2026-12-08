@@ -120,6 +120,9 @@ Rules are only applied once the Chef run succeeds: each file is then checked wit
 If the run fails or `nft` rejects a rule, the current rules are kept.
 Removing the last `sanity_nft` empties the file.
 
+Reloading the firewall only replaces the `inet filter` table, so the tables of other programs such as Docker are kept.
+A file in `/etc/nftables.d` that creates its own table should start with `destroy table <family> <name>`, so that its rules aren't added again at each reload.
+
 ## Attributes
 
 All attributes live under `node['sanity']`, see [`attributes/default.rb`](https://github.com/infertux/chef-sanity/tree/master/attributes/default.rb) for their defaults.
