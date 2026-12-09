@@ -121,8 +121,8 @@ table inet filter {
 
     <% if node['sanity']['docker'] %>
     # Docker
-    ct state { established, related } counter accept comment "accept replies to forwarded connections"
-    ct status dnat counter accept comment "accept connections to ports published by Docker"
+    oifname { "docker0", "br-*" } ct state { established, related } counter accept comment "accept replies to containers' connections"
+    oifname { "docker0", "br-*" } ct status dnat counter accept comment "accept connections to ports published by Docker"
     iifname "docker0" counter accept comment "accept connections from containers on the default bridge"
     iifname "br-*" counter accept comment "accept connections from containers on user-defined networks"
     <% end %>
