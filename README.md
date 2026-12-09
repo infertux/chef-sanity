@@ -126,11 +126,11 @@ A file in `/etc/nftables.d` that creates its own table should start with `destro
 ### Docker
 
 The firewall drops forwarded traffic and the hardening turns IPv4 forwarding off, which cuts Docker's containers off.
-Set `node['sanity']['docker'] = true` to install Docker Engine and its Compose and Buildx plugins from Docker's Debian repository (`sanity::docker`): IPv4 forwarding then stays on, and the forward chain accepts connections to published ports, connections from containers (`docker0` and the `br-*` bridges of user-defined networks) and their replies.
+Set `node.default['sanity']['docker'] = true` to install Docker Engine and its Compose and Buildx plugins from Docker's Debian repository (`sanity::docker`): IPv4 forwarding then stays on, and the forward chain accepts connections to published ports, connections from containers (`docker0` and the `br-*` bridges of user-defined networks) and their replies.
 
 - Docker publishes ports before the `input` chain sees them, so they're reachable from anywhere: restrict them upstream (e.g. the hosting provider's firewall) or publish them on `127.0.0.1` only.
 - dev-sec's [linux-baseline](https://github.com/dev-sec/linux-baseline) expects IPv4 forwarding off, so its `sysctl-01` control fails on Docker hosts.
-- `systemctl restart nftables` flushes the whole ruleset (Debian's `ExecStop`), Docker's tables included, so Docker is restarted after it to add them back, with its containers. Chef only reloads nftables, which keeps them.
+- `systemctl restart nftables` flushes the whole ruleset (Debian's `ExecStop`), Docker's tables included, so Docker is restarted after it to add them back: containers without a `--restart always` or `unless-stopped` policy then stay stopped until started again. Chef only reloads nftables, which keeps them.
 
 ## Attributes
 
