@@ -8,9 +8,10 @@ Chef::Log.info "Primary IPv4 address #{ipaddress} auto-detected as #{'NOT ' unle
 
 default['sanity']['ipv6'] = true # set to false to disable IPv6 (also makes SSH and Postfix use IPv4 only)
 
+default['sanity']['docker'] = false # set to true to install Docker from its repository and let its containers through the firewall
+
 default['sanity']['email2telegram'] = {} # set token and chat_id to forward outgoing emails to Telegram
 
-default['sanity']['firewall']['docker'] = false # set to true on Docker hosts: forwards IPv4 and accepts containers' traffic in the forward chain
 default['sanity']['firewall']['ssh_authorized_ips_v4'] = nil # nil means to ANY source IP
 default['sanity']['firewall']['ssh_authorized_ips_v6'] = nil # nil means to NO IPs, i.e. DROP
 
