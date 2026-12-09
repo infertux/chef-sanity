@@ -11,6 +11,7 @@ include_recipe 'sanity::repositories'
 include_recipe 'sanity::packages'
 include_recipe 'sanity::ssh'
 include_recipe 'sanity::firewall'
+include_recipe 'sanity::docker' if node['sanity']['docker']
 include_recipe 'sanity::postfix'
 include_recipe 'sanity::email2telegram'
 include_recipe 'sanity::unattended_upgrades'

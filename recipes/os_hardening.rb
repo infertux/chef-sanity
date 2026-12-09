@@ -36,6 +36,6 @@ node.default['os-hardening']['network']['ipv6']['enable'] = node['sanity']['ipv6
 
 # Docker forwards IPv4 between its bridges and the network, and sets ip_forward when it starts: setting it back to 0 at
 # the next Chef run would cut the containers off. IPv6 forwarding stays off, since Docker doesn't use IPv6 by default.
-node.override['sysctl']['params']['net']['ipv4']['ip_forward'] = 1 if node['sanity']['firewall']['docker']
+node.override['sysctl']['params']['net']['ipv4']['ip_forward'] = 1 if node['sanity']['docker']
 
 include_recipe 'os-hardening::default'

@@ -119,7 +119,7 @@ table inet filter {
     type filter hook forward priority 0
     policy drop
 
-    <% if node['sanity']['firewall']['docker'] %>
+    <% if node['sanity']['docker'] %>
     # Docker
     ct state { established, related } counter accept comment "accept replies to forwarded connections"
     ct status dnat counter accept comment "accept connections to ports published by Docker"

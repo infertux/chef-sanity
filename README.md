@@ -126,7 +126,7 @@ A file in `/etc/nftables.d` that creates its own table should start with `destro
 ### Docker
 
 The firewall drops forwarded traffic and the hardening turns IPv4 forwarding off, which cuts Docker's containers off.
-On a Docker host, set `node['sanity']['firewall']['docker'] = true`: IPv4 forwarding stays on, and the forward chain accepts connections to published ports, connections from containers (`docker0` and the `br-*` bridges of user-defined networks) and their replies.
+Set `node['sanity']['docker'] = true` to install Docker Engine and its Compose and Buildx plugins from Docker's Debian repository (`sanity::docker`): IPv4 forwarding then stays on, and the forward chain accepts connections to published ports, connections from containers (`docker0` and the `br-*` bridges of user-defined networks) and their replies.
 
 - Docker publishes ports before the `input` chain sees them, so they're reachable from anywhere: restrict them upstream (e.g. the hosting provider's firewall) or publish them on `127.0.0.1` only.
 - dev-sec's [linux-baseline](https://github.com/dev-sec/linux-baseline) expects IPv4 forwarding off, so its `sysctl-01` control fails on Docker hosts.
@@ -139,8 +139,8 @@ All attributes live under `node['sanity']`, see [`attributes/default.rb`](https:
 | Attribute | Default | Description |
 | --- | --- | --- |
 | `automatic_reboot` | `'monthly'` | Reboot at a random time `'monthly'` or `'weekly'`; `false` to disable |
+| `docker` | `false` | `true` installs Docker from its repository, enables IPv4 forwarding and accepts containers' traffic in the forward chain (see [Docker](#docker)) |
 | `email2telegram` | `{}` | Set `token` and `chat_id` to forward outgoing emails to Telegram |
-| `firewall.docker` | `false` | `true` on Docker hosts: enables IPv4 forwarding and accepts containers' traffic in the forward chain (see [Docker](#docker)) |
 | `firewall.ssh_authorized_ips_v4` | `nil` | IPv4 sources allowed to SSH; `nil` means any |
 | `firewall.ssh_authorized_ips_v6` | `nil` | IPv6 sources allowed to SSH; `nil` means none |
 | `ipv4_reachable` | auto-detected | Whether the primary IPv4 is public; if so, sshd listens on it instead of all IPv4 addresses (and still on `::` if IPv6 is enabled) |

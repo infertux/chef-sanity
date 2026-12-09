@@ -52,7 +52,7 @@ end
 # Docker once nftables has started again (e.g. after systemctl restart nftables) so that it adds them back. Stopping
 # nftables alone leaves Docker running, and at boot Docker isn't running yet, so try-restart does nothing then.
 # --no-block queues the restart instead of waiting for it from within nftables' own start job, which would deadlock.
-directory '/etc/systemd/system/nftables.service.d' if node['sanity']['firewall']['docker']
+directory '/etc/systemd/system/nftables.service.d' if node['sanity']['docker']
 
 systemd_unit 'nftables.service.d/sanity.conf' do
   content <<~SYSTEMD
@@ -61,7 +61,7 @@ systemd_unit 'nftables.service.d/sanity.conf' do
   SYSTEMD
 
   verify false # XXX: drop-ins fail verification, like ssh.service.d/sanity.conf in sanity::ssh
-  action node['sanity']['firewall']['docker'] ? :create : :delete
+  action node['sanity']['docker'] ? :create : :delete
 end
 
 # Reload rather than restart to apply changes: reloading applies /etc/nftables.conf in a single transaction, which
