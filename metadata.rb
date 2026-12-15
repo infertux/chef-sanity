@@ -6,7 +6,7 @@ description      'Standardize configuration of various machines (VM, cloud, bare
 source_url       'https://github.com/infertux/chef-sanity'
 issues_url       'https://github.com/infertux/chef-sanity/issues'
 
-version          '4.5.1'
+version          '4.6.0'
 chef_version     '>= 18'
 
 supports 'debian', '>= 13.0'

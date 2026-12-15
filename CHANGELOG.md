@@ -1,6 +1,18 @@
-## Unreleased ([changes](https://github.com/infertux/chef-sanity/compare/4.5.1...master))
+## Unreleased ([changes](https://github.com/infertux/chef-sanity/compare/4.6.0...master))
 
   * TBD
+
+## v4.6.0, 2026-12-15 ([changes](https://github.com/infertux/chef-sanity/compare/4.5.1...4.6.0))
+
+  * ae19e9b - Only accept Docker's replies and published ports in the forward chain
+  * 49aa04d - Fix the Docker README section's attribute example and restart caveat
+  * 8580f9a - Install Docker with node['sanity']['docker']
+  * d76a62b - Add an opt-in firewall.docker attribute for Docker hosts
+  * a26bb61 - Keep other programs' nftables tables when reloading the firewall
+
+  UPGRADE NOTES:
+  - `/etc/nftables.conf` no longer starts with `flush ruleset`: it now replaces only sanity's `inet filter` table, so tables that other programs create at run time (e.g. Docker's) survive a firewall reload. A file in `/etc/nftables.d` that creates its own table must now start with `destroy table <family> <name>`, or its rules are added again at each reload. `sanity_nft` rules go into `inet filter` and aren't affected
+  - the new `node['sanity']['docker']` attribute (false by default) installs Docker Engine with its Compose and Buildx plugins from Docker's Debian repository, keeps IPv4 forwarding on and lets containers' traffic through the forward chain
 
 ## v4.5.1, 2026-12-01 ([changes](https://github.com/infertux/chef-sanity/compare/4.5.0...4.5.1))
 
